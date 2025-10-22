@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rutuja Beedkar — Portfolio</title>
+
+  <style>
+    /* === CSS === */
+    * {box-sizing: border-box}
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#4dc1ff; --surface:#0b1220;
+      --radius:12px; --maxw:1100px; --gap:1.1rem;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#071023 0%, #081022 100%); color:#e6eef6;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:1.25rem}
+    .site-header{position:sticky;top:0;z-index:60;background:rgba(6,10,17,0.55);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:700;color:var(--accent);text-decoration:none;font-size:1.15rem}
+    .nav{display:flex;gap:0.5rem;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;padding:0.5rem;border-radius:8px}
+    .nav-link.active, .nav-link:hover{color:#fff;background:rgba(255,255,255,0.03)}
+    .btn-resume{margin-left:0.5rem;padding:0.45rem 0.7rem;background:transparent;border:1px solid var(--accent);border-radius:10px;color:var(--accent);text-decoration:none;font-weight:600}
+    #nav-toggle{display:none;background:none;border:0;color:var(--muted);font-size:1.1rem;margin-left:0.5rem}
+    .hero{padding:3.25rem 0 1.5rem}
+    .hero-grid{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center}
+    .hero-text h1{font-size:2.1rem;margin:0}
+    .lead{color:var(--muted);margin-top:0.6rem}
+    .hero-photo img{width:100%;max-width:360px;border-radius:18px;border:6px solid rgba(255,255,255,0.02);display:block}
+    .cta-row{margin-top:1rem}
+    .btn{display:inline-block;text-decoration:none;padding:0.6rem 0.9rem;border-radius:10px;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#6ef);}
+    .btn.outline{border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .btn.small{padding:0.35rem 0.55rem;font-size:0.85rem}
+    .section{padding:2.25rem 0}
+    .section-grid{display:grid;grid-template-columns:1fr 320px;gap:1.25rem;align-items:start}
+    .skills-card{background:rgba(255,255,255,0.02);padding:1rem;border-radius:12px}
+    .skills-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0.35rem}
+    .muted{color:var(--muted)}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .project-card{background:rgba(255,255,255,0.02);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s, box-shadow .18s}
+    .project-card img{width:100%;height:170px;object-fit:cover;display:block}
+    .card-body{padding:0.85rem}
+    .project-card:hover{transform:translateY(-6px);box-shadow:0 6px 30px rgba(0,0,0,0.55)}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,4,9,0.75);padding:1.5rem}
+    .modal[aria-hidden="false"]{display:flex}
+    .modal-inner{background:var(--surface);max-width:900px;width:100%;border-radius:14px;padding:1rem;position:relative}
+    .modal img{width:100%;height:auto;border-radius:8px;margin:0.6rem 0}
+    .modal-close{position:absolute;right:10px;top:10px;background:transparent;border:0;color:#fff;font-size:1.25rem}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+    label{display:block}
+    label.full{grid-column:1/-1}
+    input,textarea{width:100%;padding:0.65rem;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .error{color:#ffb4b4;font-size:0.9rem;height:1.05rem;display:block;margin-top:0.25rem}
+    .form-actions{display:flex;gap:0.5rem;align-items:center}
+    .site-footer{padding:1rem 0;border-top:1px solid rgba(255,255,255,0.03);margin-top:2rem}
+    .site-footer p{margin:0;color:var(--muted)}
+    .social{list-style:none;display:flex;gap:0.6rem;padding:0;margin:0}
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr; text-align:center}
+      .section-grid{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 600px){
+      .projects-grid{grid-template-columns:1fr}
+      .nav-link{display:none}
+      #nav-toggle{display:inline-block}
+      .nav{position:relative}
+      .btn-resume{display:none}
+      .container{padding:0.8rem}
+      .form-grid{grid-template-columns:1fr}
+    }
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home">Rutuja Beedkar</a>
+      <nav class="nav" id="site-nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a class="btn-resume" href="#" target="_blank">Resume</a>
+        <button id="nav-toggle" aria-label="Toggle navigation">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Hi, I'm <span class="accent">Rutuja Beedkar</span></h1>
+          <p class="lead">Frontend developer / Designer.</p>
+          <p class="cta-row">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="#contact" class="btn outline">Contact Me</a>
+          </p>
+        </div>
+        <div class="hero-photo">
+          <img src="https://picsum.photos/seed/profile/400" alt="Profile photo" />
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container section-grid">
+        <div>
+          <h2>About Me</h2>
+          <p>I’m a UI developer with experience in HTML, CSS, JavaScript.</p>
+        </div>
+        <div class="skills-card">
+          <h3>Skills</h3>
+          <ul class="skills-list">
+            <li>HTML</li><li>CSS</li><li>JS</li><li>React</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card" data-index="0">
+            <img src="https://picsum.photos/seed/one/600/400" alt="Project 1"/>
+            <div class="card-body"><h3>Project One</h3></div>
+          </article>
+          <article class="project-card" data-index="1">
+            <img src="https://picsum.photos/seed/two/600/400" alt="Project 2"/>
+            <div class="card-body"><h3>Project Two</h3></div>
+          </article>
+        </div>
+      </div>
+      <div id="project-modal" class="modal" aria-hidden="true">
+        <div class="modal-inner">
+          <button class="modal-close" id="modal-close">✕</button>
+          <div class="modal-body">
+            <h3 id="modal-title">Project Title</h3>
+            <img id="modal-image" src="" alt=""/>
+            <p id="modal-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <label>Full Name<input type="text" id="name"/></label>
+             <label>College Name or University Name<input type="text" id="college"/></label>
+             <label>Branch<input type="text" id="branch"/></label>
+            <label>Email<input type="email" id="email"/></label>
+            <label>Wbsite(Ex. Linkedin,github,Skype,twiter)<input type="text" id="website"/></label>
+            <label class="full">Message<textarea id="message"></textarea></label>
+            <div class="full form-actions">
+              <button type="submit" class="btn primary">Send</button>
+              <div id="form-status"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> Rutuja Beedkar</p></div>
+  </footer>
+
+  <script>
+    // === JavaScript ===
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple contact form
+    document.getElementById('contact-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      document.getElementById('form-status').textContent = "Message sent! (demo)";
+    });
+
+    // Modal
+    const projects = [
+      {title:"Project One", img:"https://picsum.photos/seed/one/1200/800", desc:"Details of project one:Personal Portfolio website created Using HTML, CSS, JS."},
+      {title:"Project Two", img:"https://picsum.photos/seed/two/1200/800", desc:"Details of project two:Interactive Quiz application created Uing HTML, CSS, JS."}
+    ];
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalImg = document.getElementById('modal-image');
+    const modalDesc = document.getElementById('modal-desc');
+    document.querySelectorAll('.project-card').forEach(card=>{
+      card.addEventListener('click',()=>{
+        let p = projects[card.dataset.index];
+        modalTitle.textContent=p.title;
+        modalImg.src=p.img;
+        modalDesc.textContent=p.desc;
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    document.getElementById('modal-close').onclick=()=>modal.setAttribute('aria-hidden','true');
+  </script>
+</body>
+</html>
